@@ -1,0 +1,6 @@
+version: '3.4'
+services:
+  netbox:
+    image: davidpapikyan/netbox:latest-plugins
+  netbox-worker:
+    image: davidpapikyan/netbox:latest-plugins
