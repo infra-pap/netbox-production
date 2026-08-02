@@ -1,0 +1,15 @@
+# Базовый образ — официальный NetBox
+FROM docker.io/netboxcommunity/netbox:latest
+
+# Копируем список плагинов
+COPY ./plugin_requirements.txt /opt/netbox/
+
+# Устанавливаем плагины через uv (штатный installer netbox-docker)
+RUN /usr/local/bin/uv pip install -r /opt/netbox/plugin_requirements.txt
+
+# Создаём папку для кастомных иконок topology-views
+RUN mkdir -p /opt/netbox/netbox/static/netbox_topology_views/img && \
+    chown -R 999:0 /opt/netbox/netbox/static/netbox_topology_views/img
+
+# Фиксируем версию в label для отслеживания
+RUN /usr/local/bin/uv pip show netbox-topology-views | grep Version
